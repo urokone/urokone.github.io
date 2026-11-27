@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FieldLink 기술 보고서 — 제조사마다 다른 PLC 16종, 로봇 10종, OPC UA 통신을 통합하고 현장 사고를 구조로 막은 .NET 통신 라이브러리." />
+  <title>FieldLink — 기술 보고서</title>
+  <!--
+    [배포 전 치환]
+    [이름], [이메일], [https://github.com/아이디], [https://아이디.github.io]
+  -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #222222;
+      --text-sub: #555555;
+      --text-muted: #777777;
+      --link: #355e98;
+      --rule-strong: #222222;
+      --rule-mid: #888888;
+      --rule-soft: #e2e5e9;
+      --surface: #f8f9fb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 10px;
+      background: var(--bg);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      font-size: 1.52rem;
+      line-height: 1.76;
+      font-weight: 400;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: "Consolas", "D2Coding", monospace;
+      font-size: 0.88em;
+      color: #1f2937;
+      background: #f1f3f5;
+      padding: 0.08rem 0.36rem;
+      border-radius: 2px;
+    }
+
+    pre {
+      font-family: "Consolas", "D2Coding", monospace;
+      font-size: 1.3rem;
+      line-height: 1.55;
+      background: var(--surface);
+      border-left: 2.5px solid #444444;
+      padding: 11px 15px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+      color: #222222;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .paper {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 상단 네비게이션 (인쇄 시 숨김) */
+    .top-nav {
+      margin-top: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.32rem;
+      flex-wrap: wrap;
+    }
+
+    .top-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--link);
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    /* LaTeX 스타일 중앙 정렬 타이틀 블록 */
+    .title-block {
+      text-align: center;
+      margin-top: 40px;
+      margin-bottom: 26px;
+    }
+
+    .doc-kicker {
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .title-block h1 {
+      font-size: 2.85rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #111111;
+    }
+
+    .title-meta {
+      margin-top: 12px;
+      font-size: 1.35rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    /* 요약 (Abstract) */
+    .abstract {
+      margin: 0 auto 34px;
+      padding: 16px 22px;
+      border-top: 1.2px solid var(--rule-strong);
+      border-bottom: 1.2px solid var(--rule-strong);
+      background: var(--surface);
+    }
+
+    .abstract-label {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #111111;
+      margin-bottom: 8px;
+    }
+
+    .abstract p {
+      font-size: 1.42rem;
+      line-height: 1.72;
+      color: #333333;
+      margin-bottom: 0;
+    }
+
+    /* 본문 절 (LaTeX 번호 체계) */
+    section {
+      margin-top: 36px;
+    }
+
+    h2 {
+      font-size: 1.95rem;
+      font-weight: 600;
+      color: #111111;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule-mid);
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      font-size: 1.58rem;
+      font-weight: 600;
+      color: #222222;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 600;
+      color: #111111;
+    }
+
+    /* 의사결정 강조 인용 */
+    .decision-note {
+      margin: 12px 0 16px;
+      padding: 10px 15px;
+      border-left: 2.5px solid var(--rule-mid);
+      background: var(--surface);
+      font-size: 1.42rem;
+      line-height: 1.65;
+      color: #333333;
+    }
+
+    /* LaTeX Booktabs 3선 표 */
+    .table-block {
+      margin: 18px 0 22px;
+      break-inside: avoid;
+    }
+
+    .table-caption {
+      font-size: 1.32rem;
+      color: var(--text-sub);
+      margin-bottom: 7px;
+      line-height: 1.45;
+    }
+
+    .table-caption strong {
+      color: #111111;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.6px solid var(--rule-strong);
+      border-bottom: 1.6px solid var(--rule-strong);
+      font-size: 1.35rem;
+      line-height: 1.5;
+    }
+
+    th, td {
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      font-weight: 600;
+      color: #111111;
+      border-bottom: 0.9px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+
+    tbody tr + tr td {
+      border-top: 1px solid #eef0f3;
+    }
+
+    tbody tr.group-sep td {
+      border-top: 1px solid var(--rule-mid);
+    }
+
+    th.num, td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* 그림 블록 (Figure) */
+    figure {
+      margin: 20px 0 24px;
+      break-inside: avoid;
+    }
+
+    .svg-frame {
+      padding: 14px 10px;
+      border-top: 1px solid var(--rule-soft);
+      border-bottom: 1px solid var(--rule-soft);
+      background: #ffffff;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    figcaption {
+      margin-top: 8px;
+      font-size: 1.3rem;
+      color: var(--text-sub);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    figcaption strong {
+      color: #111111;
+    }
+
+    /* 번호 목록 (한계 정리) */
+    ol.clean-list {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    ol.clean-list li {
+      margin-bottom: 9px;
+      line-height: 1.68;
+    }
+
+    ol.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 각주 스타일 개발 방식 */
+    .footnote {
+      margin-top: 32px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule-soft);
+      font-size: 1.26rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      margin-bottom: 44px;
+      text-align: center;
+      font-size: 1.28rem;
+      color: var(--text-muted);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 11mm 13.5mm;
+    }
+
+    @media print {
+      body {
+        font-size: 8.6pt;
+        line-height: 1.48;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .paper {
+        max-width: none;
+        padding: 0;
+      }
+
+      .title-block {
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+
+      .title-block h1 {
+        font-size: 14.5pt;
+      }
+
+      .title-meta {
+        margin-top: 4px;
+        font-size: 7.8pt;
+      }
+
+      .abstract {
+        padding: 7px 12px;
+        margin-bottom: 11px;
+      }
+
+      .abstract-label {
+        font-size: 7.9pt;
+        margin-bottom: 3px;
+      }
+
+      .abstract p {
+        font-size: 8pt;
+        line-height: 1.42;
+      }
+
+      section {
+        margin-top: 12px;
+      }
+
+      h2 {
+        font-size: 10.5pt;
+        padding-bottom: 2px;
+        margin-bottom: 6px;
+        break-after: avoid;
+      }
+
+      h3 {
+        font-size: 8.9pt;
+        margin-top: 8px;
+        margin-bottom: 3px;
+        break-after: avoid;
+      }
+
+      p {
+        margin-bottom: 5px;
+      }
+
+      .decision-note {
+        margin: 5px 0 7px;
+        padding: 5px 9px;
+        font-size: 7.9pt;
+        line-height: 1.4;
+      }
+
+      pre {
+        white-space: pre-wrap;
+        overflow: visible;
+        font-size: 7.4pt;
+        padding: 5px 9px;
+        margin: 6px 0 8px;
+        break-inside: avoid;
+      }
+
+      .table-block,
+      figure {
+        margin: 7px 0 9px;
+      }
+
+      .table-caption,
+      figcaption {
+        font-size: 7.5pt;
+      }
+
+      table {
+        font-size: 7.6pt;
+      }
+
+      th, td {
+        padding: 3.5px 5.5px;
+      }
+
+      .svg-frame {
+        padding: 5px 4px;
+      }
+
+      .svg-frame svg {
+        max-height: 58mm;
+        width: auto;
+        margin: 0 auto;
+      }
+
+      ol.clean-list li {
+        margin-bottom: 3px;
+        line-height: 1.4;
+      }
+
+      .footnote {
+        margin-top: 10px;
+        padding-top: 6px;
+        font-size: 7.2pt;
+      }
+
+      .doc-footer {
+        margin-top: 7px;
+        margin-bottom: 0;
+        font-size: 7.3pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper">
+    <nav class="top-nav no-print" aria-label="문서 탐색">
+      <a href="../index.html">← 1페이지 요약</a>
+      <div class="top-nav-right">
+        <a href="visioncanvas.html">VisionCanvas 보고서</a>
+        <a href="[https://github.com/아이디]" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn-link" type="button" onclick="window.print()">PDF 저장 (Ctrl+P)</button>
+      </div>
+    </nav>
+
+    <!-- 중앙 타이틀 -->
+    <header class="title-block">
+      <div class="doc-kicker">기술 설계 보고서 · 2026.05 – 2026.08</div>
+      <h1>FieldLink: 기종을 알 수 없는 현장에도 바로 붙이는 통합 산업용 통신 라이브러리</h1>
+      <div class="title-meta">
+        [이름] · 프로토콜 설계 및 단독 개발 (C# / .NET · MIT 라이선스)<br />
+        <a href="[https://github.com/아이디]" target="_blank" rel="noopener">[https://github.com/아이디]</a> · <a href="[https://아이디.github.io]" target="_blank" rel="noopener">[https://아이디.github.io]</a>
+      </div>
+    </header>
+
+    <!-- 요약 -->
+    <div class="abstract">
+      <div class="abstract-label">요 약</div>
+      <p>
+        설비 출장을 나가다 보면 PLC나 로봇 기종도 모른 채 공장 주소만 받고 투입되는 일이 잦았습니다. 현장에 도착해서야 기종을 확인하고 제조사 SDK를 구해 통신 코드를 새로 짜던 비효율을 없애기 위해, <strong>PLC 16개 계열 · 로봇 8개 제조사(10종) · OPC UA</strong>를 하나의 .NET 인터페이스로 통합했습니다. 별도 제조사 SDK 없이 순수 C#으로 구현해 구형 현장 PC(<code>.NET Framework 4.8</code>)와 최신 서버(<code>.NET 8/10</code>)를 동시 지원하며, <strong>1,165건의 자동화 테스트(경고 0건)</strong>와 실제 PLC 응답 대비 <strong>0.3% 미만(약 3µs)</strong>의 내부 처리 지연을 확인했습니다.
+      </p>
+    </div>
+
+    <main>
+      <!-- 1. 문제 제기 -->
+      <section>
+        <h2>1. 현장에서 반복되던 문제</h2>
+        <p>
+          10년간 설비 제어 현장을 뛰면서 가장 자주 겪은 상황은 <strong>PLC나 로봇 기종 정보도 없이 공장 주소만 찍혀서 투입되는 출장</strong>이었습니다. 막상 라인 앞에 서고 나서야 미쓰비시인지 LS인지, 지멘스인지, 화낙·야스카와 로봇인지 확인하게 되고, 그 자리에서 제조사 전용 SDK를 구해 설치하거나 소켓 패킷 코드를 처음부터 다시 짜야 했습니다.
+        </p>
+        <p>
+          이렇게 촉박한 현장 셋업에서 코드를 급하게 갈아 끼우다 보면 부수적인 장애도 함께 터집니다. 소켓 코드와 패킷 해석이 얽혀 있어 사전 검증이 안 되고, <code>WriteAsync("D100", 1)</code>처럼 숫자 <code>1</code>이 32비트로 해석돼 옆 주소(<code>D101</code>)를 덮어쓰거나, 응답 지연 시 몰래 재전송된 패킷으로 설비가 두 번 동작하는 사고로 이어졌습니다. FieldLink는 <strong>"어떤 기종이 놓여 있든 현장에서 팩토리 한 줄만 바꿔 바로 붙이고, 급박한 셋업 중 실수까지 구조로 막는 도구"</strong>를 목표로 시작했습니다.
+        </p>
+      </section>
+
+      <!-- 2. 핵심 설계 결정 -->
+      <section>
+        <h2>2. 핵심 설계 결정: 무엇을 선택하고 무엇을 포기했는가</h2>
+
+        <h3>2.1 어떤 기종이 나와도 상위 제어 코드는 바꾸지 않는 구조</h3>
+        <p>
+          현장에서 PLC나 로봇 기종이 바뀌더라도 시퀀스·화면·수집 로직은 그대로 두고, 생성 진입점(<code>PlcClientFactory</code>, <code>RobotClientFactory</code>) 한 줄만 교체해 바로 붙일 수 있어야 합니다. 이를 위해 <strong>그림 1</strong>처럼 전송 계층(<code>FieldLink.Transport</code>)이 장비 프로토콜을 전혀 알지 못하게 단방향으로 분리하고, 외부 SDK 설치가 필요한 제조사 종속 의존성을 모두 걷어냈습니다.
+        </p>
+
+        <figure>
+          <div class="svg-frame">
+            <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FieldLink 4개 패키지 단방향 의존성 구조">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#444444" />
+                </marker>
+              </defs>
+              <rect x="210" y="8" width="340" height="36" rx="3" fill="#f8f9fb" stroke="#222222" stroke-width="1.2" />
+              <text x="380" y="30" text-anchor="middle" font-size="12.2" font-weight="600" fill="#111111">애플리케이션 (HMI · 설비 제어 · MES 수집)</text>
+
+              <rect x="14" y="76" width="234" height="106" rx="3" fill="#ffffff" stroke="#666666" stroke-dasharray="4 3" />
+              <text x="131" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="#222222">FieldLink.Plc (netstandard2.0)</text>
+              <rect x="28" y="106" width="206" height="25" rx="2" fill="#f8f9fb" stroke="#bbbbbb" />
+              <text x="131" y="122" text-anchor="middle" font-size="10.8" fill="#333333">PlcClientFactory · PlcClient</text>
+              <rect x="28" y="138" width="206" height="34" rx="2" fill="#f8f9fb" stroke="#bbbbbb" />
+              <text x="131" y="153" text-anchor="middle" font-size="10.4" fill="#333333">PLC 16개 계열 드라이버</text>
+              <text x="131" y="166" text-anchor="middle" font-size="9.6" fill="#666666">주소 · 패킷 생성 · 해석 · 자동 분할</text>
+
+              <rect x="263" y="76" width="234" height="106" rx="3" fill="#ffffff" stroke="#666666" stroke-dasharray="4 3" />
+              <text x="380" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="#222222">FieldLink.Robot (netstandard2.0)</text>
+              <rect x="277" y="106" width="206" height="25" rx="2" fill="#f8f9fb" stroke="#bbbbbb" />
+              <text x="380" y="122" text-anchor="middle" font-size="10.8" fill="#333333">RobotClientFactory · IRobotClient</text>
+              <rect x="277" y="138" width="206" height="34" rx="2" fill="#f8f9fb" stroke="#bbbbbb" />
+              <text x="380" y="153" text-anchor="middle" font-size="10.4" fill="#333333">로봇 8개 제조사 (10종 클라이언트)</text>
+              <text x="380" y="166" text-anchor="middle" font-size="9.6" fill="#666666">ABB · FANUC · KUKA · Yaskawa 외</text>
+
+              <rect x="512" y="76" width="234" height="106" rx="3" fill="#ffffff" stroke="#666666" stroke-dasharray="4 3" />
+              <text x="629" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="#222222">FieldLink.OpcUa (net48 / ns2.1)</text>
+              <rect x="526" y="106" width="206" height="25" rx="2" fill="#f8f9fb" stroke="#bbbbbb" />
+              <text x="629" y="122" text-anchor="middle" font-size="10.8" fill="#333333">OpcUaClient · 기본 암호화 강제</text>
+              <rect x="526" y="138" width="206" height="34" rx="2" fill="#f8f9fb" stroke="#bbbbbb" />
+              <text x="629" y="153" text-anchor="middle" font-size="10.4" fill="#333333">외부 OPC UA SDK 완전 격리</text>
+              <text x="629" y="166" text-anchor="middle" font-size="9.6" fill="#666666">인증서 검증 · 고정 크기 구독 대기열</text>
+
+              <rect x="14" y="216" width="483" height="60" rx="3" fill="#f8f9fb" stroke="#222222" stroke-width="1.1" />
+              <text x="255" y="236" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">FieldLink.Transport (netstandard2.0 — 장비 프로토콜 비의존)</text>
+              <text x="255" y="253" text-anchor="middle" font-size="10.6" fill="#333333">ITransport · IFrameDecoder · 동시 요청 끼어들기 차단(RunExclusiveAsync)</text>
+              <text x="255" y="267" text-anchor="middle" font-size="9.8" fill="#666666">TCP · UDP · UDP 리스너 · 시리얼(RS-232/485) · HTTP/HTTPS · WebSocket</text>
+
+              <line x1="300" y1="44" x2="131" y2="74" stroke="#444444" stroke-width="1.1" marker-end="url(#arr)" />
+              <line x1="380" y1="44" x2="380" y2="74" stroke="#444444" stroke-width="1.1" marker-end="url(#arr)" />
+              <line x1="460" y1="44" x2="629" y2="74" stroke="#444444" stroke-width="1.1" marker-end="url(#arr)" />
+              <line x1="131" y1="182" x2="131" y2="214" stroke="#444444" stroke-width="1.1" marker-end="url(#arr)" />
+              <line x1="380" y1="182" x2="380" y2="214" stroke="#444444" stroke-width="1.1" marker-end="url(#arr)" />
+            </svg>
+          </div>
+          <figcaption><strong>그림 1.</strong> FieldLink의 단방향 계층 구조. 기종이 바뀌어도 상위 애플리케이션과 전송 계층은 그대로 유지됩니다.</figcaption>
+        </figure>
+
+        <p>
+          16개 PLC 드라이버가 각자 다른 스타일로 흩어지면 새 기종을 추가하거나 팀원이 리뷰할 때 유지보수가 무너집니다. 모든 프로토콜은 <strong>주소 파서(<code>*Address</code>) · 요청 생성(<code>*RequestBuilder</code>) · 응답 해석(<code>*ResponseParser</code>) · 프레임 경계(<code>*FrameDecoder</code>) · 설정(<code>*Options</code>) · 조율(<code>*Protocol</code>) · 규격 코드(<code>enum</code>)</strong>라는 같은 7가지 역할로 나눴습니다. 앞선 네 부품은 입출력이 없는 순수 함수라, 출장 전에 사무실에서 1,000건 넘는 단위 테스트를 2초 안에 돌려 검증할 수 있습니다.
+        </p>
+        <p>
+          Delta·Inovance·XINJE·Megmeet처럼 내부 통신은 표준 Modbus인데 주소 표기만 다른 PLC는 상속으로 묶지 않고 주소 변환기만 교체 주입하도록 설계했습니다. 또한 2,000워드를 16번에 나눠 읽을 때 구간마다 제한 시간을 새로 주면 최악의 경우 16배까지 지연되므로, <code>PlcClient</code> 진입 시점에 <strong>단일 제한 시간 토큰 하나를 전체 분할 작업에 공유</strong>합니다.
+        </p>
+
+        <pre><code>// 상속 대신 주소 변환기만 주입해 파생 PLC 확장 (기존 Modbus 코어 수정 없음)
+var protocol = new ModbusRtuProtocol(transport, options, addressMapper: new DeltaDvpAddressMapper());</code></pre>
+
+        <h3>2.2 급박한 현장 셋업에서 실수를 막는 안전 계약</h3>
+        <p>
+          현장에서 빠르게 기종을 맞춰 붙일수록 사소한 코딩 실수가 설비 정지로 이어지기 쉽습니다. 값 형식만 다른 <code>WriteAsync</code> 오버로드를 없애고 <code>WriteInt16Async</code>, <code>WriteInt32Async</code>처럼 메서드 이름에 자료형을 고정해 옆 주소 덮어쓰기를 컴파일 단계에서 막았습니다.
+        </p>
+        <p>
+          또한 연결이 끊겨도 <strong>라이브러리가 쓰기 명령을 임의로 재전송하지 않으며</strong>, 대량 분할 쓰기 도중 끊기면 완료가 확인된 개수(<code>CompletedCount</code>)를 함께 반환합니다. 개발자 실수(주소 형식 오류 등)는 즉시 예외로 실패시키고, 단선·시간 초과·장치 거절 같은 현장 장애만 <code>PlcClient</code> 한 곳에서 <code>PlcResult</code>로 변환합니다.
+        </p>
+
+        <h3>2.3 구형 현장 PC 즉시 호환을 위한 선택</h3>
+        <p>
+          기종도 모르고 나간 현장 PC는 대부분 <code>.NET Framework 4.8</code>이고, 신규 수집 서버는 <code>.NET 8/10</code>입니다. 단일 코드베이스로 두 환경을 모두 지원하기 위해 코어 3개 패키지를 <code>netstandard2.0</code>으로 맞추고, <code>FieldLink.OpcUa</code>는 <code>net48</code> 환경에서 실제 루프백 서버 통합 테스트(55건)까지 직접 검증했습니다. 이 선택으로 호출당 약 2.3~2.5KB의 힙 할당이 생기지만 일반 PLC 폴링 주기(10~100ms)에서는 영향이 미미해 현장 즉시 호환을 우선했고, 초고빈도 수집 필요 시 <code>.NET 8+</code> <code>Span&lt;byte&gt;</code>로 전환할 수 있게 코덱 경계를 분리했습니다.
+        </p>
+      </section>
+
+      <!-- 3. 검증 결과 -->
+      <section>
+        <h2>3. 실측 검증 결과</h2>
+        <p>
+          Release 빌드(Ryzen 5 5600H · Windows 11 · .NET 8)에서 순수 패킷 처리, <code>PlcClient</code> 전체 계층 비용, 실제 로컬 TCP 루프백과 자동 분할 성능을 측정했습니다. <strong>표 1</strong>에서 보듯, 순수 패킷 왕복은 0.1~0.6µs, 전체 추상화 계층 비용은 약 3µs로 실제 공장 PLC 응답 시간(1~20ms)의 <strong>0.3% 미만</strong>입니다.
+        </p>
+
+        <div class="table-block">
+          <div class="table-caption"><strong>표 1.</strong> 핵심 통신 경로 실측 성능 요약 (100워드 기본, 대량 분할은 2,000워드 기준)</div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>측정 구간 및 시나리오</th>
+                  <th class="num">초당 처리량</th>
+                  <th class="num">평균 지연</th>
+                  <th class="num">비고 (할당 / 99% 지연)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>순수 패킷 왕복 — Modbus TCP / MC 3E / LS FEnet</td>
+                  <td class="num">255만 ~ 980만 건</td>
+                  <td class="num">0.10 ~ 0.39 µs</td>
+                  <td class="num">272 ~ 528 B/회</td>
+                </tr>
+                <tr>
+                  <td>순수 패킷 왕복 — Modbus RTU (CRC-16 포함)</td>
+                  <td class="num">163만 건</td>
+                  <td class="num">0.61 µs</td>
+                  <td class="num">CRC 계산 할당 0 B</td>
+                </tr>
+                <tr class="group-sep">
+                  <td><code>PlcClient</code> 전체 계층 — Modbus TCP / MC 3E</td>
+                  <td class="num">32.6만 ~ 34.4만 건</td>
+                  <td class="num">2.90 ~ 3.07 µs</td>
+                  <td class="num">2,320 ~ 2,512 B/회</td>
+                </tr>
+                <tr class="group-sep">
+                  <td>실제 TCP 루프백 — Modbus TCP / MC 3E (100워드)</td>
+                  <td class="num">11,201 ~ 12,233 회</td>
+                  <td class="num">0.081 ~ 0.089 ms</td>
+                  <td class="num">상위 99% ≤ 0.183 ms</td>
+                </tr>
+                <tr>
+                  <td>실제 TCP 루프백 — Modbus 2,000워드 (자동 16분할)</td>
+                  <td class="num">938 회</td>
+                  <td class="num">1.065 ms</td>
+                  <td class="num">상위 99% 1.657 ms</td>
+                </tr>
+                <tr>
+                  <td>실제 TCP 루프백 — MC 3E 2,000워드 (자동 3분할)</td>
+                  <td class="num">4,222 회</td>
+                  <td class="num">0.236 ms</td>
+                  <td class="num">상위 99% 0.564 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>
+          기능과 회귀 검증은 PLC 16개 계열(매뉴얼 시험 패킷 일치·부분 실패 포함), 로봇 8개 제조사(10종), 전송·프레임 계층, OPC UA(<code>net10.0</code>·<code>net48</code> 루프백 서버 연동)를 합쳐 총 <strong>1,165건의 자동화 테스트(경고 0건, 100% 통과)</strong>와 내장 가상 PLC(<code>PacketBench</code>)의 장치 예외·시간 초과 시나리오로 확인했습니다.
+        </p>
+      </section>
+
+      <!-- 4. 한계 -->
+      <section>
+        <h2>4. 확인된 한계와 남은 과제</h2>
+        <ol class="clean-list">
+          <li><strong>호출당 힙 할당(2.3~2.5KB):</strong> <code>.NET Framework 4.8</code> 호환을 위해 <code>netstandard2.0</code>과 <code>byte[]</code>를 유지한 결과입니다. 수만 Hz급 초고빈도 수집 환경에서는 <code>.NET 8+</code> <code>Span&lt;byte&gt;</code> 전환이 필요합니다.</li>
+          <li><strong>자동 재접속·폴링 기능 미포함:</strong> 설비 중복 동작 사고를 막기 위해 의도적으로 제외한 영역이며, 재연결·폴링 주기는 상위 애플리케이션에서 설비 상태에 맞춰 제어해야 합니다.</li>
+          <li><strong>단일 연결 내 직렬 송수신:</strong> 요청과 응답이 섞이지 않도록 한 소켓에서 순차 처리합니다. 안정성은 높지만 네트워크 왕복 지연이 긴 원격 환경에서는 단일 연결 처리량이 제한됩니다.</li>
+          <li><strong>실장비 펌웨어 편차 검증:</strong> 공식 매뉴얼 시험 패킷과 가상 PLC·루프백 서버로 정확도를 검증했으나, 제조사별 특수 모듈이나 구형 펌웨어의 비표준 예외 응답은 실제 장비 투입 시 추가 검증이 필요합니다.</li>
+        </ol>
+
+        <div class="footnote">
+          ※ 코드 규모: 제품 코드(<code>src/</code>) 41,104줄(380개 파일), 테스트 14,759줄(93개 파일).<br />
+          ※ 개발 방식: 요구사항 정의·아키텍처 계약 설계·테스트 및 벤치마크 검증은 직접 주도하고, 반복적인 코드 구현에 LLM 워크플로우를 활용했습니다.
+        </div>
+      </section>
+    </main>
+
+    <footer class="doc-footer">
+      <a href="../index.html">1페이지 요약</a> · <a href="visioncanvas.html">VisionCanvas 보고서</a> · [이메일]
+    </footer>
+  </div>
+</body>
+</html>

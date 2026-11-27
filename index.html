@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="10년 차 산업용 설비 제어·머신비전 시니어 소프트웨어 엔지니어 포트폴리오. C#, C++, WPF, OpenCV, Matrox MIL, Cognex, PLC, OPC UA, 로보틱스 통신 및 대용량 비전 검사 엔진." />
+  <title>포트폴리오 — 산업용 설비 제어 · 머신비전 SW 엔지니어</title>
+  <!--
+    [GitHub Pages 배포 전 체크]
+    1. 증명사진 첨부: 이 폴더 아래 assets/profile.jpg 경로에 증명사진을 저장하면 자동으로 표시됩니다.
+    2. 자리표시자 치환: [이름], [이메일], [https://github.com/아이디], [https://아이디.github.io], [아이디]
+    3. 지원 직군 맞춤 팁: 설비 제어·로보틱스 포지션 PDF 출력 시 아래 FieldLink 블록을 VisionCanvas 위로 올리면 첫인상이 더 강합니다.
+  -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #333333;
+      --text-muted: #666666;
+      --link: #477dca;
+      --link-hover: #355e98;
+      --divider: #cccccc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 10px;
+      background: var(--bg);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Noto Sans KR", "Roboto", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      font-size: 1.5rem;
+      line-height: 1.6;
+      font-weight: 400;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: "Consolas", "D2Coding", monospace;
+      font-size: 0.9em;
+      color: #222222;
+      background: #f3f4f6;
+      padding: 0.05rem 0.35rem;
+      border-radius: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 상단 헤더 */
+    .header-container {
+      margin-top: 48px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .header-left h1 {
+      font-size: 3.6rem;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .header-left h2 {
+      font-size: 1.9rem;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .header-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .icon-links {
+      list-style: none;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #333333;
+      color: #ffffff;
+      border: 2px solid #333333;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: #ffffff;
+      color: #333333;
+      text-decoration: none;
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .contact-line {
+      font-size: 1.4rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .contact-line a {
+      color: var(--text);
+      font-style: italic;
+      padding-right: 2px;
+    }
+
+    .contact-line a:hover {
+      color: var(--link);
+    }
+
+    /* 섹션 공통 */
+    .section {
+      margin-top: 38px;
+    }
+
+    .section h3 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      text-align: center;
+      padding-bottom: 10px;
+      margin-bottom: 28px;
+      border-bottom: dashed 2px var(--divider);
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-top: -18px;
+      margin-bottom: 22px;
+    }
+
+    /* 좌 24% / 우 76% 비대칭 2단 레이아웃 */
+    .layout-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 28px;
+      margin-top: 26px;
+    }
+
+    .layout-row:first-of-type {
+      margin-top: 0;
+    }
+
+    .col-left {
+      flex: 0 0 24%;
+      min-width: 190px;
+    }
+
+    .col-right {
+      flex: 1 1 76%;
+      min-width: 0;
+    }
+
+    /* 소개 + 증명사진 슬롯 */
+    .intro-row {
+      align-items: center;
+    }
+
+    .profile-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-frame {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      background: #fafafa;
+      border: 1.5px dashed #cccccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-frame.has-image {
+      border: none;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .profile-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #888888;
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1.45;
+      padding: 12px;
+    }
+
+    .profile-placeholder span {
+      font-size: 1.1rem;
+      color: #aaaaaa;
+      margin-top: 2px;
+    }
+
+    .intro-text p {
+      font-size: 1.5rem;
+      line-height: 1.72;
+      color: var(--text);
+    }
+
+    /* 좌측 메타 컬럼 */
+    .details h4 {
+      font-size: 1.95rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .details .meta-sub {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .details .meta-period {
+      font-size: 1.35rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .details .meta-link {
+      display: inline-block;
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--link);
+    }
+
+    /* 우측 본문 컬럼 */
+    .quote {
+      font-size: 1.42rem;
+      font-style: italic;
+      color: #444444;
+      border-left: 2px solid var(--divider);
+      padding: 2px 0 2px 14px;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    .content-list {
+      padding-left: 18px;
+      font-size: 1.45rem;
+      line-height: 1.62;
+      color: var(--text);
+    }
+
+    .content-list li {
+      margin-bottom: 6px;
+    }
+
+    .content-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .content-list strong {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .ai-footnote {
+      margin-top: 18px;
+      font-size: 1.28rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* 하단 푸터 */
+    .footer-container {
+      margin-top: 48px;
+      margin-bottom: 48px;
+      padding-top: 16px;
+      border-top: dashed 1px var(--divider);
+      text-align: center;
+      font-size: 1.3rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    /* 반응형 (모바일) */
+    @media screen and (max-width: 767px) {
+      .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 28px;
+      }
+
+      .header-right {
+        text-align: left;
+      }
+
+      .icon-links {
+        justify-content: flex-start;
+      }
+
+      .layout-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .col-left {
+        flex: none;
+        width: 100%;
+      }
+
+      .profile-frame {
+        width: 132px;
+        height: 132px;
+      }
+
+      .ai-footnote {
+        text-align: left;
+      }
+    }
+
+    /* A4 1페이지 인쇄 / PDF 출력 전용 규칙 */
+    @page {
+      size: A4 portrait;
+      margin: 8.5mm 11mm;
+    }
+
+    @media print {
+      html {
+        font-size: 10px;
+      }
+
+      body {
+        background: #ffffff !important;
+        font-size: 7.9pt;
+        line-height: 1.35;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+
+      .header-container {
+        margin-top: 0;
+        margin-bottom: 7px;
+        align-items: flex-end;
+      }
+
+      .header-left h1 {
+        font-size: 15.5pt;
+        line-height: 1.15;
+      }
+
+      .header-left h2 {
+        font-size: 9pt;
+        margin-top: 2px;
+      }
+
+      .contact-line {
+        font-size: 7.7pt;
+        line-height: 1.36;
+      }
+
+      .section {
+        margin-top: 8.5px;
+      }
+
+      .section h3 {
+        font-size: 10.5pt;
+        padding-bottom: 2.5px;
+        margin-bottom: 6px;
+        border-bottom-width: 1.2px;
+      }
+
+      .section-note {
+        font-size: 7.1pt;
+        margin-top: -3.5px;
+        margin-bottom: 5px;
+      }
+
+      .layout-row {
+        gap: 12px;
+        margin-top: 6px;
+        break-inside: avoid;
+      }
+
+      .col-left {
+        flex: 0 0 19.5%;
+        min-width: 115px;
+      }
+
+      .profile-frame {
+        width: 68px;
+        height: 68px;
+      }
+
+      .profile-placeholder {
+        font-size: 6.8pt;
+        padding: 4px;
+      }
+
+      .profile-placeholder span {
+        font-size: 5.9pt;
+      }
+
+      .intro-text p {
+        font-size: 7.9pt;
+        line-height: 1.38;
+      }
+
+      .details h4 {
+        font-size: 8.8pt;
+        margin-bottom: 1px;
+      }
+
+      .details .meta-sub,
+      .details .meta-period,
+      .details .meta-link {
+        font-size: 7.2pt;
+        margin-bottom: 1px;
+      }
+
+      .quote {
+        font-size: 7.7pt;
+        padding: 0.5px 0 0.5px 8px;
+        margin-bottom: 3.5px;
+        line-height: 1.35;
+      }
+
+      .content-list {
+        padding-left: 13px;
+        font-size: 7.65pt;
+        line-height: 1.35;
+      }
+
+      .content-list li {
+        margin-bottom: 1.8px;
+      }
+
+      code {
+        padding: 0 2px;
+        font-size: 0.89em;
+      }
+
+      .ai-footnote {
+        margin-top: 4px;
+        font-size: 7.1pt;
+      }
+
+      .footer-container {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 헤더 -->
+    <header class="header-container">
+      <div class="header-left">
+        <h1>[이름]</h1>
+        <h2>산업용 설비 제어 · 머신비전 소프트웨어 엔지니어 (10년)</h2>
+      </div>
+      <div class="header-right">
+        <ul class="icon-links no-print" aria-label="외부 링크 및 인쇄">
+          <li>
+            <a class="icon-btn" href="[https://github.com/아이디]" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="icon-btn" href="mailto:[이메일]" title="이메일" aria-label="이메일">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+            </a>
+          </li>
+          <li>
+            <button class="icon-btn" type="button" onclick="window.print()" title="A4 1페이지 PDF 저장 (Ctrl+P)" aria-label="A4 1페이지 PDF 저장">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3Zm-3 11H8v-5h8v5Zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1ZM18 3H6v4h12V3Z"/></svg>
+            </button>
+          </li>
+        </ul>
+        <p class="contact-line">이메일: <a href="mailto:[이메일]">[이메일]</a></p>
+        <p class="contact-line">GitHub: <a href="[https://github.com/아이디]" target="_blank" rel="noopener">[https://github.com/아이디]</a></p>
+        <p class="contact-line">포트폴리오: <a href="[https://아이디.github.io]" target="_blank" rel="noopener">[https://아이디.github.io]</a></p>
+      </div>
+    </header>
+
+    <main>
+      <!-- ① 소개 (증명사진 슬롯 + 3줄 소개) -->
+      <section class="section" aria-labelledby="sec-about">
+        <h3 id="sec-about">소개</h3>
+        <div class="layout-row intro-row">
+          <div class="col-left profile-wrap">
+            <div class="profile-frame" id="profileFrame">
+              <img
+                src="assets/profile.jpg"
+                alt="증명사진"
+                onload="this.parentElement.classList.add('has-image');"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="profile-placeholder">
+                증명사진
+                <span>assets/profile.jpg</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-right intro-text">
+            <p>
+              현장에서 반복되는 비효율과 <strong>'조용히 터지는 장애'</strong>를 구조로 막는 데 관심이 많습니다.
+              10년간 <strong>반도체·배터리·자동차 설비</strong>의 비전 검사와 제어 소프트웨어를 다루며 마주한 레거시와 상용 툴의 한계를,
+              퇴사 후 직접 통신 미들웨어와 대용량 비전 엔진으로 구현해 수치로 검증했습니다.
+              화려한 신기술을 얹기보다, 구형 현장 PC에서도 문제없이 돌아가고 팀원이 1년 뒤에도 안전하게 유지보수할 수 있는 단단한 구조를 우선합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ② 공개 프로젝트 (2026 · 1인 개발 / 오픈소스) -->
+      <section class="section" aria-labelledby="sec-projects">
+        <h3 id="sec-projects">공개 프로젝트</h3>
+        <p class="section-note">2026 · 1인 개발 / 오픈소스 — 상세 구조·벤치마크·스크린샷은 각 프로젝트 상세 문서 참조</p>
+
+        <!-- VisionCanvas -->
+        <article class="layout-row">
+          <div class="col-left details">
+            <h4>VisionCanvas</h4>
+            <p class="meta-sub">초대용량 비전 티칭 · 검사 엔진</p>
+            <p class="meta-period">2026.08 – 2026.10 · C# / .NET 10</p>
+            <a class="meta-link" href="https://[아이디].github.io/docs/visioncanvas.html" target="_blank" rel="noopener">상세 기술 문서 →</a>
+          </div>
+          <div class="col-right">
+            <p class="quote">실무에서 다루던 대용량 비전 뷰어의 버벅거림을 구조적으로 해결해 보고, 보안 규정(NDA)으로 공개할 수 없는 뷰어·검사 엔진 설계 기준을 실행 가능한 코드와 실측 수치로 검증한 테스트베드입니다.</p>
+            <ul class="content-list">
+              <li><strong>대용량 렌더링:</strong> 24K급(6GB) 대용량 이미지 타일 스트리밍과 1억 개 검사 영역 압축 배치를 구현해, 대량 편집 시 화면 지연을 <strong>70% 이상 단축(20~22ms → 3.5~6.5ms)</strong>했습니다.</li>
+              <li><strong>정합 · 불량 탐지:</strong> 계층별 마크 보정, 윤곽 기반 서브픽셀 정합(단건 ~1ms, 4칩 3.35ms), 정상·불량 각 5장 학습 기반 미지 불량 탐지(지정 영역 추론 0.12ms · 학습 2ms)를 <strong>GC 할당 0</strong>으로 구현했습니다.</li>
+              <li><strong>8K 매칭 · 문자 검사:</strong> 8K 전수 매칭(CPU·CUDA)에서 메모리 사용량을 <strong>84% 절감(15.88 → 2.58GB)</strong>하고 256핀 전수 검출을 달성했습니다. 문자 검사도 PP-OCRv4(ONNX) 최대 <strong>5.4배 고속화</strong> 및 티칭 OCV 영역당 <strong>1.17ms</strong>를 실측했습니다.</li>
+              <li><strong>독립 구조 · 방향 전환:</strong> 핵심 코어를 UI·그래픽 API에서 분리해 Direct3D 12·Vulkan·wgpu·Skia 4종 백엔드로 확장성을 검증했습니다. 직접 구현한 고전 OCR 3종의 실사 한계를 확인해 미사용 파일 11개를 폐기하고, 범용 판독(PP-OCRv4)과 티칭 품질 검증(OCV) 투트랙으로 재설계했습니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- FieldLink -->
+        <article class="layout-row">
+          <div class="col-left details">
+            <h4>FieldLink</h4>
+            <p class="meta-sub">통합 PLC · 로봇 통신 미들웨어</p>
+            <p class="meta-period">2026.05 – 2026.08 · C# / .NET · MIT</p>
+            <a class="meta-link" href="https://[아이디].github.io/docs/fieldlink.html" target="_blank" rel="noopener">상세 기술 문서 →</a>
+          </div>
+          <div class="col-right">
+            <p class="quote">PLC·로봇 기종도 모른 채 현장 주소만 받고 투입되던 경험을 바탕으로, 어떤 장비가 놓여 있든 별도 SDK 설치 없이 코드 한 줄만 바꿔 바로 연결하고 구형 PC(.NET Framework 4.8)와 최신 서버 모두에서 오프라인 검증할 수 있게 만든 통합 통신 라이브러리입니다.</p>
+            <ul class="content-list">
+              <li><strong>다기종 즉시 대응 · 검증 수치:</strong> PLC 16개 계열 · 로봇 8개 제조사(10종) · OPC UA를 단일 인터페이스로 통합해 현장 기종 변경 시 상위 제어 코드를 건드리지 않게 구성했습니다. <strong>1,165건 자동화 테스트 100% 통과</strong>(경고 0건) 및 실제 PLC 응답 대비 내부 처리 지연 <strong>0.3% 미만(약 3µs)</strong>을 검증했습니다.</li>
+              <li><strong>현장 투입 실수 차단 · 팀 표준화:</strong> 급박한 현장 셋업에서 숫자 <code>1</code>이 32비트로 처리돼 옆 주소(<code>D101</code>)를 덮어쓰는 사고를 자료형 명시 메서드(<code>WriteInt16Async</code>)로 차단하고, 자동 재전송 금지와 분할 쓰기 완료 수량(<code>CompletedCount</code>) 반환을 강제했습니다. 전송 계층 분리와 가상 PLC로 실장비 없는 사전 검증·코드 리뷰 체계를 정립했습니다.</li>
+              <li><strong>현장 호환성 선택:</strong> 구형 공장 PC(<code>.NET Framework 4.8</code>)와 최신 서버(<code>.NET 8/10</code>)를 단일 코드로 지원하기 위해 <code>netstandard2.0</code>을 선택하고 <code>net48</code> 통합 테스트까지 검증했습니다. 일반 폴링 주기에서 영향이 미미한 소량 힙 할당을 감수해 현장 호환성을 우선했고, 초고빈도 수집 시 <code>.NET 8+</code> <code>Span</code> 기반으로 전환할 수 있게 구조를 분리했습니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <p class="ai-footnote">※ 개발 방식: 요구사항 정의·아키텍처 계약 설계·테스트 및 벤치마크 검증은 직접 주도하고, 반복적인 코드 구현에 LLM 워크플로우를 활용했습니다.</p>
+      </section>
+
+      <!-- ③ 실무 경력 -->
+      <section class="section" aria-labelledby="sec-experience">
+        <h3 id="sec-experience">실무 경력</h3>
+        <p class="section-note">2015.05 – 2025.07 (10년) · 보안 규정(NDA)상 고객사·내부 화면·소스코드는 비공개하며 검증된 기술 성과만 요약합니다 (다수 과제 병행 수행)</p>
+
+        <div class="layout-row">
+          <div class="col-left details">
+            <h4>차량용 비전 검사 설비</h4>
+            <p class="meta-period">2024.01 – 2025.07</p>
+          </div>
+          <div class="col-right">
+            <ul class="content-list">
+              <li>수천 줄짜리 거대 단일 클래스를 장비 추상화 계층(HAL)으로 분리해 화면·시퀀스·장비 입출력을 격리하고 신규 장비 대응·코드 리뷰 시간 단축.</li>
+              <li>윈도우 타이머 폴링 구조를 C# 비동기 상태 머신(<code>async/await</code>)으로 전면 교체해 화면 멈춤 제거 및 설비 인터락 응답 신뢰성 확보.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="layout-row">
+          <div class="col-left details">
+            <h4>SMT 모니터링 · 3D 분석</h4>
+            <p class="meta-period">2023.10 – 2024.12</p>
+          </div>
+          <div class="col-right">
+            <ul class="content-list">
+              <li>Avalonia UI + Vulkan 실시간 3D 뷰어(부품 장착 공차 시각화·단면 계측), 노이즈 환경 대응 QUIC 통신 파이프라인, PyTorch 자동 분류 모델 및 내장형 DB 배포 구축.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="layout-row">
+          <div class="col-left details">
+            <h4>카메라 모듈 렌즈 조립기</h4>
+            <p class="meta-period">2022.05 – 2023.07</p>
+          </div>
+          <div class="col-right">
+            <ul class="content-list">
+              <li>비전 정렬 연산과 조립 헤드 모션 이동 간 대기 시퀀스를 최적화해 장비 택트 타임 <strong>10% 단축</strong>, 예외 상황 인터락 정지·원점 복귀 표준화로 다운타임 감소 (C++, OpenCV, MFC).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="layout-row">
+          <div class="col-left details">
+            <h4>폴란드 배터리 공장 감시</h4>
+            <p class="meta-period">2021.02 – 2021.12</p>
+          </div>
+          <div class="col-right">
+            <ul class="content-list">
+              <li>RabbitMQ 기반 전체 PLC 상태 실시간 수집·시계열 쿼리 튜닝(PostgreSQL)과 WebRTC 저지연 영상·비전 이상 감지를 연동한 전 공정 안전 감시 시스템 리드.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="layout-row">
+          <div class="col-left details">
+            <h4>공정 자동화 SW 리드</h4>
+            <p class="meta-period">2015.05 – 2023.10</p>
+          </div>
+          <div class="col-right">
+            <ul class="content-list">
+              <li>자수삽·디스플레이 정렬 검사기 비전 보정으로 검출 정확도 <strong>15% 향상</strong>, 반도체·이물 검사기 멀티스레드 병렬화로 단위 검사 시간 <strong>0.5초 → 0.4초</strong> 단축.</li>
+              <li>PC–PLC 표준 통신 모듈(Modbus·OPC UA)·장비 템플릿으로 자동차 부품 검사기 6대 이상 셋업 기간 <strong>50% 단축</strong>, MES 캐싱·DB 튜닝으로 쿼리 속도 <strong>30% 개선</strong>, MQTT 원격 제어 구현.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ④ 기술 스택 · 개인 학습 -->
+      <section class="section" aria-labelledby="sec-skills">
+        <h3 id="sec-skills">기술 스택 · 개인 학습</h3>
+
+        <div class="layout-row">
+          <div class="col-left details">
+            <h4>핵심 기술 스택</h4>
+            <p class="meta-period">실무 · 공개 프로젝트 검증</p>
+          </div>
+          <div class="col-right">
+            <ul class="content-list">
+              <li><strong>언어 · 런타임:</strong> C#, C++, .NET Framework 4.8, .NET 8 / 10, Python</li>
+              <li><strong>화면 · 그래픽:</strong> WPF, WinForms, MFC, Avalonia UI, Direct3D 12, Vulkan, wgpu, Skia</li>
+              <li><strong>비전 · 연산:</strong> OpenCV, Matrox MIL, Cognex, ONNX Runtime, CUDA (ILGPU), AVX2 SIMD, PyTorch</li>
+              <li><strong>산업 통신 · 데이터:</strong> PLC (Modbus, MC, FEnet, S7comm 외), OPC UA, 로봇 프로토콜, QUIC, RabbitMQ, MQTT, WebRTC, PostgreSQL, MySQL, Firebird, Docker</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="layout-row">
+          <div class="col-left details">
+            <h4>기술 확장 / 개인 학습</h4>
+            <p class="meta-period">진행 중 (미완료 영역)</p>
+          </div>
+          <div class="col-right">
+            <ul class="content-list">
+              <li>로보틱스 제어 영역 확장을 위해 <code>Visual SLAM</code>, <code>Motion Planning</code>, <code>NVIDIA Isaac Sim</code>을 개인 학습 중입니다.</li>
+              <li>완료된 실무·프로젝트 항목이 아닌 학습 단계이며, 시뮬레이션 검증 미니 프로젝트 완성 시 공개 저장소와 함께 교체할 예정입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-container no-print">
+      <p>[이름] · [이메일] · [https://아이디.github.io]</p>
+    </footer>
+  </div>
+</body>
+</html>
